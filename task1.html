@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexbox & Grid Showcase</title>
+    <link rel="stylesheet" href="task1.css">
+</head>
+<body>
+
+    <h1>Part 1: Flexbox</h1>
+
+    <h2 class="task-title">Task 0: Flexbox Navigation Bar</h2>
+    <header class="flex-nav-header">
+        <div class="logo">MyLogo</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <h2 class="task-title">Task 1: Flexbox Card Row</h2>
+    <section class="card-container">
+        <div class="card">
+            <img src="https://picsum.photos/400/250?random=1" alt="Placeholder Image 1">
+            <h3>Card Title 1</h3>
+            <p>This is some short descriptive text for the first card. Flexbox ensures all cards in this row have an equal height.</p>
+            <button>Read More</button>
+        </div>
+        <div class="card">
+            <img src="https://picsum.photos/400/250?random=2" alt="Placeholder Image 2">
+            <h3>Card Title 2</h3>
+            <p>This is a slightly longer description to demonstrate how the cards maintain equal height regardless of content length. It's a key feature of this layout.</p>
+            <button>Read More</button>
+        </div>
+        <div class="card">
+            <img src="https://picsum.photos/400/250?random=3" alt="Placeholder Image 3">
+            <h3>Card Title 3</h3>
+            <p>This is more text for the third card to fill up space. The hover effect provides nice user feedback.</p>
+            <button>Read More</button>
+        </div>
+    </section>
+
+    <hr class="separator">
+
+    <h1>Part 2: Grid System</h1>
+
+    <h2 class="task-title">Task 2: Page Layout with Grid Areas</h2>
+    <div class="grid-layout-container">
+        <header class="grid-header">Armwrestling</header>
+        <aside class="grid-sidebar">
+            <ul>
+                <li><a href="https://ru.wikipedia.org/wiki/%D0%90%D1%80%D0%BC%D1%80%D0%B5%D1%81%D1%82%D0%BB%D0%B8%D0%BD%D0%B3">wiki</a></li>
+            </ul>
+        </aside>
+        <main class="grid-main">
+            <H1>Armwrestling: The Ultimate Test of Strength and Strategy</H1>
+        <p>Armwrestling is more than just a barroom pastime; it is an ancient combat sport that pits two opponents in a fierce, head-to-head battle of strength, technique, and willpower. With its roots stretching back over 4,000 years to ancient Egypt, the modern sport has evolved into a global phenomenon governed by the World Armwrestling Federation (WAF), attracting professional athletes from every corner of the world. Dive in to explore the iron grips, legendary pullers, and specific techniques that define this thrilling sport.</p>
+    </main>
+        <footer class="grid-footer">&copy 2025 Armwrestling. All rights reserved.</footer>
+    </div>
+
+    <h2 class="task-title">Task 3: Grid Image Gallery</h2>
+<div class="gallery-container">
+    <div class="gallery-item">
+        <img src="https://preview.redd.it/of-an-arm-levan-saginashvili-63-400-lbs-worlds-strongest-v0-ag2x4qafeoqe1.jpeg?width=640&crop=smart&auto=webp&s=0f649033de214d4772042778643928f03ea724b0" alt="Gallery Image">
+        <div class="caption">Levan Saginashvili</div>
+    </div>
+    <div class="gallery-item">
+        <img src="Devon.png" alt="Gallery Image">
+        <div class="caption">Devon Larratt</div>
+    </div>
+    <div class="gallery-item">
+        <img src="Morozov2.png" alt="Gallery Image">
+        <div class="caption">Artyom Morozov</div>
+    </div>
+    <div class="gallery-item"> 
+        <img src="Alizhan.png" alt="Gallery Image">
+        <div class="caption">Alizhan Muratov</div>
+    </div>
+    <div class="gallery-item">
+        <img src="Dzeranov.png" alt="Gallery Image">
+        <div class="caption">Georgi Dzeranov</div>
+    </div>
+    <div class="gallery-item">
+        <img src="Ermes.webp" alt="Gallery Image">
+        <div class="caption">Ermes Gasparini</div>
+    </div>
+    <div class="gallery-item">
+        <img src="Laletin.png" alt="Gallery Image">
+        <div class="caption">Vitaly Laletin</div>
+    </div>
+    <div class="gallery-item">
+        <img src="Kydyrgali.jpg" alt="Gallery Image">
+        <div class="caption">Kydyrgali Ongarbaev</div>
+    </div>
+</div>
+
+    <hr class="separator">
+
+    <h1>Part 3: Combining Flexbox & Grid</h1>
+
+    <h2 class="task-title">Task 4: Portfolio Page</h2>
+    <div class="portfolio-page">
+        <header class="portfolio-header">
+            <div class="logo">Portfolio</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Projects</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="portfolio-main-content">
+            <main class="projects-area">
+                <h2>My Projects</h2>
+                <div class="project-card">
+                    <h3>Project Alpha</h3>
+                    <p>A description of Project Alpha, highlighting the technologies used and its primary purpose.</p>
+                    <button><a href="https://frosty77777.github.io/Nurbak/assignment1.html">View Details</a></button>
+                </div>
+                <div class="project-card">
+                    <h3>Project Beta</h3>
+                    <p>Details about Project Beta, focusing on its innovative design and user-centric features.</p>
+                    <button><a href="https://frosty77777.github.io/assignment2/assignment2.html ">View Details</a></button>
+                </div>
+            </main>
+            <aside class="info-sidebar">
+                <h3>About Me</h3>
+                <p>I am a developer who loves combining Flexbox and Grid to create modern, responsive web layouts.</p>
+            </aside>
+        </div>
+
+        <footer class="portfolio-footer">
+            <p>&copy; 2025 My Portfolio. All rights reserved.</p>
+        </footer>
+    </div>
+
+</body>
+</html>

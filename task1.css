@@ -1,0 +1,292 @@
+/* --- General Styles & Resets --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f7f6;
+    color: #333;
+}
+
+h1, h2 {
+    color: #005f73;
+}
+
+.task-title {
+    margin-top: 40px;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 10px;
+}
+
+.separator {
+    margin: 60px 0;
+    border: 0;
+    border-top: 2px solid #ccc;
+}
+
+/* --- Part 1: Flexbox --- */
+
+/* Task 0: Navigation Bar */
+.flex-nav-header {
+    background-color: #003049;
+    padding: 15px 30px;
+    border-radius: 8px;
+    /* 2. Turn the header container into a flex container. */
+    display: flex;
+    /* 3. Align the logo and the links horizontally. */
+    justify-content: space-between;
+    /* 5. Make sure the logo and links are vertically centered. */
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #eae2b7;
+}
+
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex; /* Make the list a flex container */
+    /* 4. Apply spacing between the links using Flexbox properties. */
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #f77f00;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #fcbf49;
+}
+
+/* Task 1: Card Row */
+.card-container {
+    /* 2. Make the container a flex container. */
+    display: flex;
+    flex-wrap: wrap; /* Allows cards to wrap on smaller screens */
+    /* 4. Add consistent gaps between the cards. */
+    gap: 20px;
+}
+
+.card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    flex: 1; /* Allows cards to grow and fill space */
+    min-width: 280px; /* Prevents cards from getting too narrow */
+    /* 3. Ensure all cards have equal height (Flexbox does this by default with align-items: stretch).
+       To make the button align at the bottom, we turn the card itself into a flex container. */
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s, box-shadow 0.3s; /* For hover effect */
+}
+
+/* 5. Add a simple hover effect. */
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-top: 0;
+    color: #005f73;
+}
+
+.card p {
+    flex-grow: 1; /* Pushes the button to the bottom */
+    line-height: 1.6;
+}
+
+.card button {
+    background-color: #f77f00;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 15px; /* Ensures space above button */
+    align-self: flex-start; /* Keeps button from stretching full-width */
+    transition: background-color 0.3s;
+}
+
+.card button:hover {
+    background-color: #d62828;
+}
+
+/* --- Part 2: Grid System --- */
+
+/* Task 2: Page Layout with Grid Areas */
+.grid-layout-container {
+    /* 2. Turn the parent container into a grid container. */
+    display: grid;
+    /* 3. Define grid rows and columns. */
+    grid-template-columns: 1fr 3fr; /* Sidebar 1/4, Main 3/4 */
+    grid-template-rows: auto 1fr auto; /* Header, Content, Footer */
+    /* 4. Assign grid areas. */
+    grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+    gap: 15px;
+    height: 500px;
+    text-align: center;
+    font-size: 1.2em;
+}
+.grid-layout-container a{
+    text-decoration: none;
+    
+}
+.grid-layout-container ul{
+    list-style-type: none;
+}
+
+/* 5. Confirm that each section fits correctly into its grid area. */
+.grid-header { grid-area: header; background-color: #94d2bd; padding: 20px; border-radius: 5px; }
+.grid-sidebar { grid-area: sidebar; background-color: #e9d8a6; padding: 20px; border-radius: 5px; }
+.grid-main { grid-area: main; background-color: #ee9b00; padding: 20px; border-radius: 5px; }
+.grid-footer { grid-area: footer; background-color: #ae2012; padding: 20px; border-radius: 5px; color: white;}
+
+/* Task 3: Image Gallery */
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* фиксированно 4 колонки */
+    gap: 15px;
+}
+
+.gallery-item {
+    position: relative; /* Needed for absolute positioning of the caption */
+    overflow: hidden; /* Hides parts of the caption that might overflow */
+    border-radius: 8px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover; /* Ensures images fill the container without distortion */
+}
+
+/* 5. Add a hover effect with a caption overlay. */
+.caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 48, 73, 0.7);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2em;
+    font-weight: bold;
+    opacity: 0; /* Hidden by default */
+    transition: opacity 0.4s ease;
+}
+
+.gallery-item:hover .caption {
+    opacity: 1; /* Show on hover */
+}
+
+/* --- Part 3: Combining Flexbox & Grid --- */
+
+/* Task 4: Portfolio Page */
+.portfolio-page {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden; /* Good practice for main containers */
+}
+
+/* 2. Use Flexbox in the header. */
+.portfolio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: #212529;
+    color: white;
+}
+.portfolio-header .logo { color: #f8f9fa; }
+.portfolio-header .nav-links a { color: #adb5bd; }
+.portfolio-header .nav-links a:hover { color: #fff; }
+
+
+/* 3. Use CSS Grid for the main section. */
+.portfolio-main-content {
+    display: grid;
+    grid-template-columns: 3fr 1fr; /* Projects area is 3x wider than sidebar */
+    gap: 30px;
+    padding: 30px;
+}
+
+.projects-area h2, .info-sidebar h3 {
+    margin-top: 0;
+}
+
+/* 4. Inside each project card, use Flexbox to arrange content. */
+.project-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card p {
+    flex-grow: 1; /* Makes sure the paragraph takes available space */
+}
+
+.project-card button {
+    background-color: #0077b6;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: auto; /* Pushes the button to the bottom */
+    align-self: flex-start;
+    transition: background-color 0.3s;
+}
+
+.project-card button:hover {
+    background-color: #023e8a;
+}
+
+.info-sidebar {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+/* 5. Ensure the footer spans across the bottom of the page. */
+.portfolio-footer {
+    background-color: #212529;
+    color: #adb5bd;
+    text-align: center;
+    padding: 20px;
+}
+.project-card a {
+    color: #ffffff;
+    text-decoration: none;
+}
+.project-card a:hover,
+.project-card a:focus {
+    color: #ffffff; 
+    text-decoration: none;
+}
